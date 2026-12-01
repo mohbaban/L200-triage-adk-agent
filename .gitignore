@@ -1,0 +1,35 @@
+# Secret & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# Python & uv virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local ADK databases & evaluation runtime outputs
+*.db
+*.sqlite
+*.sqlite3
+*.evalset_result.json
+.adk/
+deployment_metadata.json
+
+# Terraform state & provider binaries
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform/terraform.tfvars.example
