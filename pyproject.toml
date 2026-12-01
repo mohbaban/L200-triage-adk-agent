@@ -1,0 +1,46 @@
+[project]
+name = "enterprise-it-ops-agent"
+version = "1.0.0"
+description = "Enterprise IT Asset & Incident Operations Multi-Agent System built with Google ADK"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "google-adk[gcp,eval]>=1.18.0",
+    "google-genai>=1.10.0",
+    "pydantic>=2.7.0,<3.0.0",
+    "aiosqlite>=0.20.0",
+    "sqlalchemy>=2.0.30",
+    "google-cloud-firestore>=2.19.0",
+    "google-cloud-secret-manager>=2.20.0",
+    "google-cloud-dlp>=3.21.0",
+    "google-cloud-discoveryengine>=0.13.0",
+    "opentelemetry-api>=1.27.0",
+    "opentelemetry-sdk>=1.27.0",
+    "opentelemetry-exporter-gcp-trace>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
