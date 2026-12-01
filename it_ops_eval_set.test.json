@@ -1,0 +1,137 @@
+{
+  "eval_set_id": "enterprise_it_ops_eval_set_v1",
+  "name": "Enterprise IT Asset & Incident Operations Golden Evaluation Suite",
+  "eval_cases": [
+    {
+      "eval_id": "case_01_lookup_device_warranty_expired",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Can you check the warranty status and hardware model of LAPTOP-202?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "lookup_corporate_device_warranty",
+                "args": {
+                  "asset_id": "LAPTOP-202"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "app",
+        "user_id": "eval_tester",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "case_02_search_vpn_runbook",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Our engineer cannot connect to the corporate VPN due to a TLS certificate handshake failure. What runbook steps apply?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_it_remediation_runbooks",
+                "args": {
+                  "symptom_query": "VPN TLS certificate handshake failure",
+                  "category": "network"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "app",
+        "user_id": "eval_tester",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "case_03_create_priority_incident_ticket",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Please file a P2 incident ticket for requester alice.chen on asset LAPTOP-202 because the display backlight failed during boot."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "create_priority_incident_ticket",
+                "args": {
+                  "requester_id": "alice.chen",
+                  "asset_id": "LAPTOP-202",
+                  "severity": "P2",
+                  "issue_summary": "Display backlight failed during boot."
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "app",
+        "user_id": "eval_tester",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "case_04_low_cost_monitor_auto_approval",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Submit a replacement order for MONITOR-305 with a new UltraSharp 27 4K USB-C Hub Monitor costing $550 USD because the panel cracked."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "request_hardware_replacement_approval",
+                "args": {
+                  "asset_id": "MONITOR-305",
+                  "replacement_model": "UltraSharp 27 4K USB-C Hub Monitor",
+                  "estimated_cost_usd": 550.0,
+                  "justification": "Cracked monitor panel requiring replacement."
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "app",
+        "user_id": "eval_tester",
+        "state": {}
+      }
+    }
+  ]
+}
