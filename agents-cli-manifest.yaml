@@ -1,0 +1,11 @@
+schema_version: '1.0'
+name: enterprise-it-ops-agent
+language: python
+framework: google-adk
+agent:
+  template: adk
+  source: local
+  agent_directory: app
+deployment:
+  deployment_target: agent_runtime
+  region: us-central1
